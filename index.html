@@ -22,7 +22,7 @@ header a{background:#fff;color:var(--main);padding:8px 14px;border-radius:20px;t
 .tabs button.active{background:var(--main);color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px 20px}
 .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.08)}
-.card img{width:100%;height:130px;object-fit:cover}
+.card img{width:100%;height:140px;object-fit:cover}
 .card div{padding:10px}
 .card h3{font-size:15px}
 .card p{font-size:12px;color:#777;margin:4px 0;min-height:28px}
@@ -39,94 +39,69 @@ footer{text-align:center;padding:20px;color:#999;font-size:13px;padding-bottom:9
 </style>
 </head>
 <body>
-
 <script>
-const CONFIG = {
-  name: "مكانك",
-  slogan: "مكانك على النت .. جاهز في دقيقة",
-  whatsapp: "201098920188",
-  mainColor: "#c0392b",
-  delivery: 30,
-};
+const CONFIG = { name: "مكانك", slogan: "مكانك على النت", whatsapp: "201098920188", mainColor: "#c0392b", delivery: 30 };
 </script>
-
-<header><b id="logo">مكانك</b><a href="#" onclick="openCart()">🛒 السلة <span id="count">0</span></a></header>
-<div class="hero"><h1 id="heroName">مكانك</h1><p>أكل بيتي أصيل .. اطلب دلوقتي</p><button onclick="orderWhats()">اطلب على واتساب 🟢</button></div>
-
+<header><b>مكانك</b><a href="#" onclick="openCart()">🛒 السلة <span id="count">0</span></a></header>
+<div class="hero"><h1>مكانك</h1><p>أكل بيتي أصيل .. اطلب دلوقتي</p><button onclick="orderWhats()">اطلب على واتساب 🟢</button></div>
 <div class="search"><input id="search" placeholder="🔍 دور على أي أكلة .. كشري، كوكاكولا، بسبوسة" oninput="render()"></div>
 <div class="tabs" id="tabs"></div>
 <div class="grid" id="grid"></div>
-
-<div class="book">
-<h2>📅 احجز ترابيزة</h2>
-<input id="cname" placeholder="اسمك">
-<input id="cphone" placeholder="رقم موبايلك">
-<input type="date" id="cdate">
-<select id="ctime"><option>12 ظهرا</option><option>3 عصرا</option><option>6 مساء</option><option>9 مساء</option></select>
-<button onclick="book()">تأكيد الحجز على واتساب</button>
-</div>
-
+<div class="book"><h2>📅 احجز ترابيزة</h2><input id="cname" placeholder="اسمك"><input id="cphone" placeholder="رقم موبايلك"><input type="date" id="cdate"><select id="ctime"><option>12 ظهرا</option><option>3 عصرا</option><option>6 مساء</option><option>9 مساء</option></select><button onclick="book()">تأكيد الحجز على واتساب</button></div>
 <div class="cart"><span id="totalText">السلة فاضية</span><button onclick="orderWhats()">اطلب 🟢</button></div>
 <footer>مكانك - معمول بحب في مصر ❤️</footer>
-
 <script>
 document.documentElement.style.setProperty('--main', CONFIG.mainColor);
-document.getElementById('logo').innerText = CONFIG.name;
-document.getElementById('heroName').innerText = CONFIG.name;
-
 const ITEMS = [
-// ===== أطباق رئيسية =====
+// أطباق رئيسية - صور مختلفة
 {name:"كشري مصري",price:65,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600",desc:"كشري أصيل بالدقة والشطة"},
-{name:"فتة مصري",price:120,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600",desc:"فتة بالخل والتوم والعيش المحمص"},
+{name:"فتة مصري",price:120,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600",desc:"فتة بالخل والتوم"},
 {name:"مكرونة بشاميل",price:95,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600",desc:"بشاميل باللحمة المفرومة"},
 {name:"محشي مشكل",price:85,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600",desc:"محشي كرنب وورق عنب"},
-{name:"ملوخية + فراخ",price:130,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1547592180-85f173990554?w=600",desc:"ملوخية بلدي مع فراخ محمرة"},
-{name:"طاجن بامية",price:110,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=600",desc:"طاجن بامية باللحمة الضأن"},
-{name:"طاجن لحمة",price:140,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=600",desc:"لحمة بلدي بالخضار"},
-{name:"فراخ مشوية",price:150,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600",desc:"نص فرخة مشوية على الفحم"},
-// ===== مشويات =====
+{name:"ملوخية + فراخ",price:130,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1547592180-85f173990554?w=600",desc:"ملوخية بلدي مع فراخ"},
+{name:"طاجن بامية",price:110,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1590301157890-4810ed352733?w=600",desc:"طاجن بامية باللحمة"},
+{name:"فراخ مشوية",price:150,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600",desc:"نص فرخة على الفحم"},
+// مشويات
 {name:"كباب وكفتة",price:220,cat:"مشويات",img:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600",desc:"مشاوي مشكلة على الفحم"},
 {name:"ريش ضأن",price:280,cat:"مشويات",img:"https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600",desc:"ريش ضأن بالبهارات"},
-{name:"طرب",price:190,cat:"مشويات",img:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600",desc:"طرب بلدي على الفحم"},
+{name:"طرب",price:190,cat:"مشويات",img:"https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?w=600",desc:"طرب بلدي على الفحم"},
 {name:"سجق شرقي",price:120,cat:"مشويات",img:"https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=600",desc:"سجق بلدي حار"},
-// ===== ساندوتشات =====
-{name:"ساندوتش شاورما فراخ",price:85,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600",desc:"شاورما فراخ مع تومية"},
-{name:"ساندوتش شاورما لحمة",price:95,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1561651823-34feb02250e4?w=600",desc:"شاورما لحمة بالطحينة"},
-{name:"برجر لحم",price:110,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",desc:"برجر لحم مع جبنة وصوص"},
-{name:"ساندوتش كبدة",price:60,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1509722747041-616f39b57569?w=600",desc:"كبدة اسكندراني حارة"},
-{name:"ساندوتش سجق",price:65,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600",desc:"سجق شرقي بالفلفل"},
-{name:"ساندوتش طعمية",price:35,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600",desc:"طعمية سخنة بالطحينة"},
-{name:"ساندوتش فول",price:30,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1541518763669-27fef8c93517?w=600",desc:"فول بالزيت والليمون"},
-// ===== مشروبات ساقعة =====
+// ساندوتشات
+{name:"شاورما فراخ",price:85,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600",desc:"شاورما فراخ مع تومية"},
+{name:"شاورما لحمة",price:95,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1561651823-34feb02250e4?w=600",desc:"شاورما لحمة بالطحينة"},
+{name:"برجر لحم",price:110,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",desc:"برجر لحم مع جبنة"},
+{name:"كبدة اسكندراني",price:60,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1509722747041-616f39b57569?w=600",desc:"كبدة حارة"},
+{name:"طعمية",price:35,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600",desc:"طعمية سخنة"},
+{name:"فول بالزيت",price:30,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1541518763669-27fef8c93517?w=600",desc:"فول بالزيت والليمون"},
+// مشروبات ساقعة - كل واحد صورة مختلفة
 {name:"كوكاكولا",price:30,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1554866585-cd94860890b7?w=600",desc:"كانز كوكاكولا ساقعة"},
 {name:"بيبسي",price:30,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=600",desc:"كانز بيبسي ساقعة"},
 {name:"سفن أب",price:30,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1437418747212-8d9709afab22?w=600",desc:"سفن أب بالليمون"},
-{name:"ميرندا برتقال",price:30,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600",desc:"ميرندا برتقال ساقعة"},
+{name:"ميرندا برتقال",price:30,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1581636625402-29b2a704ef13?w=600",desc:"ميرندا برتقال"},
 {name:"مياه معدنية",price:15,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=600",desc:"زجاجة مياه 600 مل"},
-{name:"عصير مانجو",price:55,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600",desc:"عصير مانجو طبيعي فريش"},
-{name:"عصير برتقال",price:50,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600",desc:"عصير برتقال فريش"},
+{name:"عصير مانجو",price:55,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600",desc:"عصير مانجو طبيعي"},
+{name:"عصير برتقال",price:50,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1600271772470-bd22a42787b3?w=600",desc:"عصير برتقال فريش"},
 {name:"عصير جوافة",price:50,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1615478503562-ec2d8aa0e24e?w=600",desc:"عصير جوافة طبيعي"},
-{name:"عصير ليمون",price:40,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1437418747212-8d9709afab22?w=600",desc:"ليمون بالنعناع ساقع"},
-{name:"ميلك شيك شوكولاتة",price:70,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600",desc:"ميلك شيك بالشوكولاتة"},
-// ===== مشروبات سخنة =====
+{name:"ليمون بالنعناع",price:40,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1497534446932-c925b458314e?w=600",desc:"ليمون ساقع بالنعناع"},
+{name:"ميلك شيك",price:70,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600",desc:"ميلك شيك شوكولاتة"},
+// مشروبات سخنة
 {name:"شاي بلدي",price:20,cat:"مشروبات سخنة",img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600",desc:"شاي على الفحم بالنعناع"},
-{name:"شاي أخضر",price:25,cat:"مشروبات سخنة",img:"https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=600",desc:"شاي أخضر بالنعناع"},
+{name:"شاي أخضر",price:25,cat:"مشروبات سخنة",img:"https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=600",desc:"شاي أخضر"},
 {name:"قهوة تركي",price:35,cat:"مشروبات سخنة",img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600",desc:"قهوة تركي مظبوط"},
 {name:"نسكافيه",price:40,cat:"مشروبات سخنة",img:"https://images.unsplash.com/photo-1517705008128-361805f42e86?w=600",desc:"نسكافيه باللبن"},
 {name:"كابتشينو",price:45,cat:"مشروبات سخنة",img:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600",desc:"كابتشينو بالرغوة"},
-{name:"حلبة باللبن",price:35,cat:"مشروبات سخنة",img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600",desc:"حلبة بلدي باللبن"},
-{name:"سحلب",price:45,cat:"مشروبات سخنة",img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600",desc:"سحلب بالمكسرات والقرفة"},
-// ===== حلويات =====
-{name:"بسبوسة بالقشطة",price:60,cat:"حلويات",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",desc:"بسبوسة طرية بالقشطة البلدي"},
-{name:"بسبوسة سادة",price:45,cat:"حلويات",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",desc:"بسبوسة بالسمن البلدي"},
-{name:"كنافة بالنوتيلا",price:85,cat:"حلويات",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",desc:"كنافة بالنوتيلا والمكسرات"},
-{name:"كنافة بالقشطة",price:80,cat:"حلويات",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",desc:"كنافة نابلسية بالقشطة"},
-{name:"أم علي",price:55,cat:"حلويات",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",desc:"أم علي بالمكسرات واللبن"},
-{name:"رز بلبن",price:40,cat:"حلويات",img:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600",desc:"رز بلبن بالقشطة والمكسرات"},
-{name:"مهلبية",price:35,cat:"حلويات",img:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600",desc:"مهلبية باللبن والقرفة"},
-{name:"قطايف",price:50,cat:"حلويات",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",desc:"قطايف بالقشطة والعسل"},
+{name:"سحلب",price:45,cat:"مشروبات سخنة",img:"https://images.unsplash.com/photo-1512568400610-62da28bc8a13?w=600",desc:"سحلب بالمكسرات"},
+{name:"حلبة باللبن",price:35,cat:"مشروبات سخنة",img:"https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600",desc:"حلبة بلدي باللبن"},
+// حلويات - كل واحدة صورة لوحدها
+{name:"بسبوسة بالقشطة",price:60,cat:"حلويات",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",desc:"بسبوسة طرية بالقشطة"},
+{name:"كنافة بالنوتيلا",price:85,cat:"حلويات",img:"https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=600",desc:"كنافة بالنوتيلا"},
+{name:"كنافة بالقشطة",price:80,cat:"حلويات",img:"https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600",desc:"كنافة نابلسية"},
+{name:"أم علي",price:55,cat:"حلويات",img:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600",desc:"أم علي بالمكسرات"},
+{name:"رز بلبن",price:40,cat:"حلويات",img:"https://images.unsplash.com/photo-1488477304112-4944851de03d?w=600",desc:"رز بلبن بالقشطة"},
+{name:"مهلبية",price:35,cat:"حلويات",img:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=600",desc:"مهلبية باللبن"},
+{name:"قطايف",price:50,cat:"حلويات",img:"https://images.unsplash.com/photo-1587314168485-3236d6710814?w=600",desc:"قطايف بالقشطة"},
+{name:"جلاش",price:55,cat:"حلويات",img:"https://images.unsplash.com/photo-1509365465985-25d11c17e812?w=600",desc:"جلاش بالمكسرات"},
 ];
-
 let cats = ["الكل",...new Set(ITEMS.map(i=>i.cat))];
 let active="الكل"; let cart=[];
 let tabsEl=document.getElementById('tabs');
@@ -140,7 +115,7 @@ function render(){
  let q=document.getElementById('search').value.trim();
  let list = ITEMS.filter(i=> (active==="الكل"||i.cat===active) && i.name.includes(q));
  document.getElementById('grid').innerHTML = list.map(it=>`
- <div class="card"><img src="${it.img}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600'"><div><h3>${it.name}</h3><p>${it.desc}</p><div class="row"><span class="price">${it.price} ج</span><button class="add" onclick="add(${ITEMS.indexOf(it)})">+ أضف</button></div></div></div>`).join('') || "<p style='padding:20px'>مفيش نتيجة .. جرب كلمة تانية</p>";
+ <div class="card"><img src="${it.img}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600'"><div><h3>${it.name}</h3><p>${it.desc}</p><div class="row"><span class="price">${it.price} ج</span><button class="add" onclick="add(${ITEMS.indexOf(it)})">+ أضف</button></div></div></div>`).join('') || "<p style='padding:20px'>مفيش نتيجة</p>";
 }
 function add(i){cart.push(ITEMS[i]); update();}
 function update(){
@@ -148,7 +123,7 @@ function update(){
  document.getElementById('count').innerText=cart.length;
  document.getElementById('totalText').innerText = cart.length===0 ? "السلة فاضية" : cart.length+" منتج - "+(total+CONFIG.delivery)+" ج شامل التوصيل";
 }
-function openCart(){ if(cart.length===0) alert("السلة فاضية، ضيف حاجة الأول"); else orderWhats(); }
+function openCart(){ if(cart.length===0) alert("السلة فاضية"); else orderWhats(); }
 function orderWhats(){
  if(cart.length===0){ window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("أهلا "+CONFIG.name+" عايز أطلب")); return; }
  let msg="طلب جديد من "+CONFIG.name+"%0A%0A";
