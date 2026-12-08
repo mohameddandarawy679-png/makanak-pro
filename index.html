@@ -19,6 +19,8 @@ header a{background:#fff;color:#c0392b;padding:8px 14px;border-radius:20px;text-
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px 20px}
 .card{background:#fff;border-radius:16px;padding:15px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
 .card h3{font-size:16px}
+.badge{background:#25D366;color:#fff;font-size:11px;padding:3px 8px;border-radius:10px;display:inline-block;margin-top:5px}
+.old{text-decoration:line-through;color:#999;font-size:13px;margin-left:5px}
 .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
 .price{color:#c0392b;font-weight:800}
 .add{background:#c0392b;color:#fff;border:0;padding:7px 14px;border-radius:20px;cursor:pointer}
@@ -40,6 +42,7 @@ header a{background:#fff;color:#c0392b;padding:8px 14px;border-radius:20px;text-
 const WHATSAPP="201098920188";
 const DELIVERY=30;
 const ITEMS = JSON.parse(localStorage.getItem('makanak_products') || '[]');
+function finalPrice(it){ return Math.round(it.price * (1 - (it.discount||0)/100)); }
 let cats=["الكل",...new Set(ITEMS.map(i=>i.cat))];
 let active="الكل"; let cart=[];
 let tabsEl=document.getElementById('tabs');
@@ -52,11 +55,15 @@ tabsEl.appendChild(b);
 function render(){
 if(ITEMS.length===0){ document.getElementById('grid').innerHTML="<div class='empty'>لسه مفيش منتجات<br>ادخل لوحة المدير وضيف</div>"; return; }
 let list = active==="الكل" ? ITEMS : ITEMS.filter(i=>i.cat===active);
-document.getElementById('grid').innerHTML=list.map(it=>`<div class="card"><h3>${it.name}</h3><div class="row"><span class="price">${it.price} ج</span><button class="add" onclick="add(${ITEMS.indexOf(it)})">+ أضف</button></div></div>`).join('');
+document.getElementById('grid').innerHTML=list.map(it=>{
+let fp=finalPrice(it);
+let disc=(it.discount||0)>0 ? `<span class="badge">خصم ${it.discount}% 🔥</span><br><span class="old">${it.price} ج</span>` : ``;
+return `<div class="card"><h3>${it.name}</h3>${disc}<div class="row"><span class="price">${fp} ج</span><button class="add" onclick="add(${ITEMS.indexOf(it)})">+ أضف</button></div></div>`;
+}).join('');
 }
 function add(i){cart.push(ITEMS[i]); update();}
 function update(){
-let total=cart.reduce((s,x)=>s+x.price,0);
+let total=cart.reduce((s,x)=>s+finalPrice(x),0);
 document.getElementById('count').innerText=cart.length;
 document.getElementById('totalText').innerText=cart.length===0?"السلة فاضية":cart.length+" منتج - "+(total+DELIVERY)+" ج شامل التوصيل";
 }
@@ -64,8 +71,8 @@ function openCart(){if(cart.length===0) alert("السلة فاضية"); else ord
 function orderWhats(){
 if(cart.length===0){window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("أهلا مكانك عايز أطلب")); return;}
 let msg="طلب جديد من مكانك%0A%0A";
-cart.forEach(i=>msg+="- "+i.name+" - "+i.price+" ج%0A");
-let total=cart.reduce((s,x)=>s+x.price,0);
+cart.forEach(i=>{ let fp=finalPrice(i); msg+="- "+i.name+" - "+fp+" ج"; if(i.discount>0) msg+=" (خصم "+i.discount+"% - كان "+i.price+" ج)"; msg+="%0A"; });
+let total=cart.reduce((s,x)=>s+finalPrice(x),0);
 msg+="%0Aالتوصيل: "+DELIVERY+" ج%0Aالإجمالي: "+(total+DELIVERY)+" ج";
 window.open("https://wa.me/"+WHATSAPP+"?text="+msg);
 }
