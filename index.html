@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title id="pageTitle">مكانك برو</title>
+<title>مكانك برو</title>
 <style>
 :root{--main:#c0392b;--dark:#1a1a1a;--light:#fff8f0}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
@@ -11,19 +11,21 @@ body{background:var(--light);color:#222}
 header{background:var(--main);color:#fff;padding:18px 15px;position:sticky;top:0;z-index:99;display:flex;justify-content:space-between;align-items:center}
 header b{font-size:22px}
 header a{background:#fff;color:var(--main);padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:700;font-size:14px}
-.hero{background:linear-gradient(180deg,var(--main),#000);color:#fff;text-align:center;padding:55px 15px 40px}
+.hero{background:linear-gradient(180deg,var(--main),#000);color:#fff;text-align:center;padding:50px 15px 35px}
 .hero h1{font-size:38px;margin-bottom:8px}
 .hero p{opacity:.9;margin-bottom:20px}
 .hero button{background:#25D366;color:#fff;border:0;padding:13px 28px;border-radius:25px;font-size:17px;font-weight:700;cursor:pointer}
-.tabs{display:flex;gap:8px;padding:15px;overflow:auto}
+.search{padding:15px}
+.search input{width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:15px}
+.tabs{display:flex;gap:8px;padding:0 15px 15px;overflow:auto}
 .tabs button{border:1px solid var(--main);background:#fff;color:var(--main);padding:8px 16px;border-radius:20px;white-space:nowrap;cursor:pointer}
 .tabs button.active{background:var(--main);color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px 20px}
 .card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.08)}
 .card img{width:100%;height:130px;object-fit:cover}
 .card div{padding:10px}
-.card h3{font-size:16px}
-.card p{font-size:12px;color:#777;margin:4px 0}
+.card h3{font-size:15px}
+.card p{font-size:12px;color:#777;margin:4px 0;min-height:28px}
 .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .price{color:var(--main);font-weight:800}
 .add{background:var(--main);color:#fff;border:0;padding:7px 14px;border-radius:20px;cursor:pointer}
@@ -38,32 +40,25 @@ footer{text-align:center;padding:20px;color:#999;font-size:13px;padding-bottom:9
 </head>
 <body>
 
-<!-- ===== غير من هنا بس - 10 ثواني ===== -->
 <script>
 const CONFIG = {
-  name: "مكانك", // غير الاسم هنا
-  slogan: "مكانك على النت .. جاهز في دقيقة", // غير الجملة هنا
-  whatsapp: "201098920188", // غير رقم الواتساب هنا - كود الدولة + الرقم من غير صفر
-  mainColor: "#c0392b", // غير اللون هنا - أحمر مطعم / #8B4513 كافيه / #111 حلاق / #0d6efd دكتور
-  type: "مطعم", // مطعم - كافيه - حلاق - متجر - عيادة
-  delivery: 30, // سعر التوصيل
+  name: "مكانك",
+  slogan: "مكانك على النت .. جاهز في دقيقة",
+  whatsapp: "201098920188",
+  mainColor: "#c0392b",
+  delivery: 30,
 };
 </script>
-<!-- ===== متلمسش حاجة تحت ===== -->
 
 <header><b id="logo">مكانك</b><a href="#" onclick="openCart()">🛒 السلة <span id="count">0</span></a></header>
+<div class="hero"><h1 id="heroName">مكانك</h1><p>أكل بيتي أصيل .. اطلب دلوقتي</p><button onclick="orderWhats()">اطلب على واتساب 🟢</button></div>
 
-<div class="hero">
-<h1 id="heroName">مكانك</h1>
-<p id="heroSlogan">مكانك على النت .. جاهز في دقيقة</p>
-<button onclick="orderWhats()">اطلب على واتساب 🟢</button>
-</div>
-
+<div class="search"><input id="search" placeholder="🔍 دور على أي أكلة .. كشري، كوكاكولا، بسبوسة" oninput="render()"></div>
 <div class="tabs" id="tabs"></div>
 <div class="grid" id="grid"></div>
 
 <div class="book">
-<h2>📅 احجز دلوقتي</h2>
+<h2>📅 احجز ترابيزة</h2>
 <input id="cname" placeholder="اسمك">
 <input id="cphone" placeholder="رقم موبايلك">
 <input type="date" id="cdate">
@@ -72,24 +67,64 @@ const CONFIG = {
 </div>
 
 <div class="cart"><span id="totalText">السلة فاضية</span><button onclick="orderWhats()">اطلب 🟢</button></div>
-<footer id="foot">مكانك - معمول بحب في مصر ❤️</footer>
+<footer>مكانك - معمول بحب في مصر ❤️</footer>
 
 <script>
 document.documentElement.style.setProperty('--main', CONFIG.mainColor);
 document.getElementById('logo').innerText = CONFIG.name;
 document.getElementById('heroName').innerText = CONFIG.name;
-document.getElementById('heroSlogan').innerText = CONFIG.slogan;
-document.getElementById('pageTitle').innerText = CONFIG.name;
-document.getElementById('foot').innerText = CONFIG.name + " - معمول بحب في مصر ❤️";
 
-// غير المنتجات من هنا - اسم - سعر - قسم - صورة
 const ITEMS = [
-{name:"كشري مصري",price:65,cat:"الأطباق الرئيسية",img:"https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600",desc:"كشري أصيل بالدقة"},
-{name:"طاجن لحمة",price:140,cat:"الأطباق الرئيسية",img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=600",desc:"لحمة بلدي بالخضار"},
-{name:"فتة مصري",price:120,cat:"الأطباق الرئيسية",img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600",desc:"فتة بالخل والتوم"},
-{name:"أم علي",price:55,cat:"الحلويات",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",desc:"أم علي بالمكسرات"},
-{name:"رز بلبن",price:40,cat:"الحلويات",img:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600",desc:"رز بلبن بالقشطة"},
-{name:"شاي بلدي",price:20,cat:"المشروبات",img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600",desc:"شاي على الفحم"},
+// ===== أطباق رئيسية =====
+{name:"كشري مصري",price:65,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600",desc:"كشري أصيل بالدقة والشطة"},
+{name:"فتة مصري",price:120,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600",desc:"فتة بالخل والتوم والعيش المحمص"},
+{name:"مكرونة بشاميل",price:95,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600",desc:"بشاميل باللحمة المفرومة"},
+{name:"محشي مشكل",price:85,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600",desc:"محشي كرنب وورق عنب"},
+{name:"ملوخية + فراخ",price:130,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1547592180-85f173990554?w=600",desc:"ملوخية بلدي مع فراخ محمرة"},
+{name:"طاجن بامية",price:110,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=600",desc:"طاجن بامية باللحمة الضأن"},
+{name:"طاجن لحمة",price:140,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=600",desc:"لحمة بلدي بالخضار"},
+{name:"فراخ مشوية",price:150,cat:"أطباق رئيسية",img:"https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600",desc:"نص فرخة مشوية على الفحم"},
+// ===== مشويات =====
+{name:"كباب وكفتة",price:220,cat:"مشويات",img:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600",desc:"مشاوي مشكلة على الفحم"},
+{name:"ريش ضأن",price:280,cat:"مشويات",img:"https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600",desc:"ريش ضأن بالبهارات"},
+{name:"طرب",price:190,cat:"مشويات",img:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600",desc:"طرب بلدي على الفحم"},
+{name:"سجق شرقي",price:120,cat:"مشويات",img:"https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=600",desc:"سجق بلدي حار"},
+// ===== ساندوتشات =====
+{name:"ساندوتش شاورما فراخ",price:85,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=600",desc:"شاورما فراخ مع تومية"},
+{name:"ساندوتش شاورما لحمة",price:95,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1561651823-34feb02250e4?w=600",desc:"شاورما لحمة بالطحينة"},
+{name:"برجر لحم",price:110,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600",desc:"برجر لحم مع جبنة وصوص"},
+{name:"ساندوتش كبدة",price:60,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1509722747041-616f39b57569?w=600",desc:"كبدة اسكندراني حارة"},
+{name:"ساندوتش سجق",price:65,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600",desc:"سجق شرقي بالفلفل"},
+{name:"ساندوتش طعمية",price:35,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?w=600",desc:"طعمية سخنة بالطحينة"},
+{name:"ساندوتش فول",price:30,cat:"ساندوتشات",img:"https://images.unsplash.com/photo-1541518763669-27fef8c93517?w=600",desc:"فول بالزيت والليمون"},
+// ===== مشروبات ساقعة =====
+{name:"كوكاكولا",price:30,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1554866585-cd94860890b7?w=600",desc:"كانز كوكاكولا ساقعة"},
+{name:"بيبسي",price:30,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=600",desc:"كانز بيبسي ساقعة"},
+{name:"سفن أب",price:30,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1437418747212-8d9709afab22?w=600",desc:"سفن أب بالليمون"},
+{name:"ميرندا برتقال",price:30,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600",desc:"ميرندا برتقال ساقعة"},
+{name:"مياه معدنية",price:15,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=600",desc:"زجاجة مياه 600 مل"},
+{name:"عصير مانجو",price:55,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600",desc:"عصير مانجو طبيعي فريش"},
+{name:"عصير برتقال",price:50,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600",desc:"عصير برتقال فريش"},
+{name:"عصير جوافة",price:50,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1615478503562-ec2d8aa0e24e?w=600",desc:"عصير جوافة طبيعي"},
+{name:"عصير ليمون",price:40,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1437418747212-8d9709afab22?w=600",desc:"ليمون بالنعناع ساقع"},
+{name:"ميلك شيك شوكولاتة",price:70,cat:"مشروبات ساقعة",img:"https://images.unsplash.com/photo-1572490122747-3968b75cc699?w=600",desc:"ميلك شيك بالشوكولاتة"},
+// ===== مشروبات سخنة =====
+{name:"شاي بلدي",price:20,cat:"مشروبات سخنة",img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600",desc:"شاي على الفحم بالنعناع"},
+{name:"شاي أخضر",price:25,cat:"مشروبات سخنة",img:"https://images.unsplash.com/photo-1561336313-0bd5e0b27ec8?w=600",desc:"شاي أخضر بالنعناع"},
+{name:"قهوة تركي",price:35,cat:"مشروبات سخنة",img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600",desc:"قهوة تركي مظبوط"},
+{name:"نسكافيه",price:40,cat:"مشروبات سخنة",img:"https://images.unsplash.com/photo-1517705008128-361805f42e86?w=600",desc:"نسكافيه باللبن"},
+{name:"كابتشينو",price:45,cat:"مشروبات سخنة",img:"https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600",desc:"كابتشينو بالرغوة"},
+{name:"حلبة باللبن",price:35,cat:"مشروبات سخنة",img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600",desc:"حلبة بلدي باللبن"},
+{name:"سحلب",price:45,cat:"مشروبات سخنة",img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600",desc:"سحلب بالمكسرات والقرفة"},
+// ===== حلويات =====
+{name:"بسبوسة بالقشطة",price:60,cat:"حلويات",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",desc:"بسبوسة طرية بالقشطة البلدي"},
+{name:"بسبوسة سادة",price:45,cat:"حلويات",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",desc:"بسبوسة بالسمن البلدي"},
+{name:"كنافة بالنوتيلا",price:85,cat:"حلويات",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",desc:"كنافة بالنوتيلا والمكسرات"},
+{name:"كنافة بالقشطة",price:80,cat:"حلويات",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",desc:"كنافة نابلسية بالقشطة"},
+{name:"أم علي",price:55,cat:"حلويات",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",desc:"أم علي بالمكسرات واللبن"},
+{name:"رز بلبن",price:40,cat:"حلويات",img:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600",desc:"رز بلبن بالقشطة والمكسرات"},
+{name:"مهلبية",price:35,cat:"حلويات",img:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600",desc:"مهلبية باللبن والقرفة"},
+{name:"قطايف",price:50,cat:"حلويات",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",desc:"قطايف بالقشطة والعسل"},
 ];
 
 let cats = ["الكل",...new Set(ITEMS.map(i=>i.cat))];
@@ -102,9 +137,10 @@ cats.forEach(c=>{
  tabsEl.appendChild(b);
 });
 function render(){
- let list = active==="الكل" ? ITEMS : ITEMS.filter(i=>i.cat===active);
- document.getElementById('grid').innerHTML = list.map((it,idx)=>`
- <div class="card"><img src="${it.img}"><div><h3>${it.name}</h3><p>${it.desc}</p><div class="row"><span class="price">${it.price} ج</span><button class="add" onclick="add(${ITEMS.indexOf(it)})">+ أضف</button></div></div></div>`).join('');
+ let q=document.getElementById('search').value.trim();
+ let list = ITEMS.filter(i=> (active==="الكل"||i.cat===active) && i.name.includes(q));
+ document.getElementById('grid').innerHTML = list.map(it=>`
+ <div class="card"><img src="${it.img}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600'"><div><h3>${it.name}</h3><p>${it.desc}</p><div class="row"><span class="price">${it.price} ج</span><button class="add" onclick="add(${ITEMS.indexOf(it)})">+ أضف</button></div></div></div>`).join('') || "<p style='padding:20px'>مفيش نتيجة .. جرب كلمة تانية</p>";
 }
 function add(i){cart.push(ITEMS[i]); update();}
 function update(){
