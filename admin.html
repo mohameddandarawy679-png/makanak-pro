@@ -28,8 +28,9 @@ button{width:100%;background:#c0392b;color:#fff;border:0;padding:13px;border-rad
 <h1>لوحة تحكم - مكانك</h1>
 <div class="box">
 <h3>➕ أضف منتج جديد</h3><br>
-<input id="n" placeholder="اسم المنتج - مثال: كفتة">
-<input id="p" type="number" placeholder="السعر - مثال: 130">
+<input id="n" placeholder="اسم المنتج - مثال: صينية العتاولة">
+<input id="p" type="number" placeholder="السعر - مثال: 350">
+<input id="disc" type="number" placeholder="الخصم % - اختياري - سيبه فاضي لو مفيش خصم">
 <select id="c"><option>مشويات</option><option>أطباق رئيسية</option><option>مشروبات ساقعة</option><option>مشروبات سخنة</option><option>حلويات</option><option>ساندوتشات</option></select>
 <button onclick="addProduct()">إضافة المنتج ✅</button>
 </div>
@@ -51,12 +52,12 @@ let e=document.getElementById('email').value.trim();
 let p=document.getElementById('pass').value.trim();
 if(e===MY_EMAIL && p===MY_PASS){ document.getElementById('login').style.display='none'; document.getElementById('panel').style.display='block'; render(); } else alert("الجيميل او الباسورد غلط");
 }
-function render(){ document.getElementById('list').innerHTML = products.map((it,i)=>`<div class="item"><b>${it.name}<br><small>${it.price} ج - ${it.cat}</small></b><button class="del" onclick="del(${i})">حذف ❌</button></div>`).join('') || "مفيش منتجات لسه"; }
+function render(){ document.getElementById('list').innerHTML = products.map((it,i)=>`<div class="item"><b>${it.name}<br><small>${it.price} ج - خصم ${it.discount||0}% - ${it.cat}</small></b><button class="del" onclick="del(${i})">حذف ❌</button></div>`).join('') || "مفيش منتجات لسه"; }
 function addProduct(){
-let n=document.getElementById('n').value, p=document.getElementById('p').value, c=document.getElementById('c').value;
+let n=document.getElementById('n').value, p=document.getElementById('p').value, d=document.getElementById('disc').value, c=document.getElementById('c').value;
 if(!n||!p) return alert("اكتب الاسم والسعر الأول");
-products.push({name:n,price:Number(p),cat:c,desc:""});
-document.getElementById('n').value=""; document.getElementById('p').value="";
+products.push({name:n,price:Number(p),discount:Number(d||0),cat:c,desc:""});
+document.getElementById('n').value=""; document.getElementById('p').value=""; document.getElementById('disc').value="";
 save(); alert("اتضاف ✅");
 }
 function del(i){ if(confirm("متأكد تحذف؟")){ products.splice(i,1); save(); } }
