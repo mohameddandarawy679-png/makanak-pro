@@ -12,7 +12,6 @@ h1{text-align:center;margin:15px 0}
 input,select{width:100%;padding:12px;margin-bottom:10px;border:1px solid #ddd;border-radius:10px;font-size:15px}
 button{width:100%;background:#c0392b;color:#fff;border:0;padding:13px;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer}
 .item{background:#fff;padding:12px;border-radius:12px;display:flex;gap:10px;align-items:center;margin-bottom:10px}
-.item img{width:60px;height:60px;object-fit:cover;border-radius:10px}
 .item b{flex:1}
 .del{background:#000;width:auto;padding:8px 14px}
 #login{text-align:center;margin-top:60px;background:#fff;padding:25px;border-radius:16px}
@@ -20,20 +19,18 @@ button{width:100%;background:#c0392b;color:#fff;border:0;padding:13px;border-rad
 </head>
 <body>
 <div id="login">
-<h1>🔒 لوحة تحكم المدير</h1>
-<p>اكتب كلمة السر</p><br>
-<input id="pass" type="password" placeholder="كلمة السر">
+<h1>🔒 لوحة تحكم المدير</h1><br>
+<input id="email" type="email" placeholder="الجيميل">
+<input id="pass" type="password" placeholder="الباسورد">
 <button onclick="check()">دخول</button>
 </div>
 <div id="panel" style="display:none">
 <h1>لوحة تحكم - مكانك</h1>
 <div class="box">
 <h3>➕ أضف منتج جديد</h3><br>
-<input id="n" placeholder="اسم المنتج">
-<input id="p" type="number" placeholder="السعر">
+<input id="n" placeholder="اسم المنتج - مثال: كفتة">
+<input id="p" type="number" placeholder="السعر - مثال: 130">
 <select id="c"><option>مشويات</option><option>أطباق رئيسية</option><option>مشروبات ساقعة</option><option>مشروبات سخنة</option><option>حلويات</option><option>ساندوتشات</option></select>
-<input id="img" placeholder="رابط صورة المنتج">
-<input id="d" placeholder="وصف بسيط">
 <button onclick="addProduct()">إضافة المنتج ✅</button>
 </div>
 <div class="box">
@@ -45,16 +42,21 @@ button{width:100%;background:#c0392b;color:#fff;border:0;padding:13px;border-rad
 </div>
 </div>
 <script>
-const PASSWORD = "123456";
+const MY_EMAIL = "islamalhawari666@gmail.com";
+const MY_PASS = "011523";
 let products = JSON.parse(localStorage.getItem('makanak_products') || '[]');
 function save(){ localStorage.setItem('makanak_products', JSON.stringify(products)); render(); }
-function check(){ if(document.getElementById('pass').value===PASSWORD){ document.getElementById('login').style.display='none'; document.getElementById('panel').style.display='block'; render(); } else alert("كلمة السر غلط"); }
-function render(){ document.getElementById('list').innerHTML = products.map((it,i)=>`<div class="item"><img src="${it.img}"><b>${it.name}<br><small>${it.price} ج - ${it.cat}</small></b><button class="del" onclick="del(${i})">حذف ❌</button></div>`).join('') || "مفيش منتجات لسه"; }
+function check(){
+let e=document.getElementById('email').value.trim();
+let p=document.getElementById('pass').value.trim();
+if(e===MY_EMAIL && p===MY_PASS){ document.getElementById('login').style.display='none'; document.getElementById('panel').style.display='block'; render(); } else alert("الجيميل او الباسورد غلط");
+}
+function render(){ document.getElementById('list').innerHTML = products.map((it,i)=>`<div class="item"><b>${it.name}<br><small>${it.price} ج - ${it.cat}</small></b><button class="del" onclick="del(${i})">حذف ❌</button></div>`).join('') || "مفيش منتجات لسه"; }
 function addProduct(){
-let n=document.getElementById('n').value, p=document.getElementById('p').value, c=document.getElementById('c').value, img=document.getElementById('img').value, d=document.getElementById('d').value;
+let n=document.getElementById('n').value, p=document.getElementById('p').value, c=document.getElementById('c').value;
 if(!n||!p) return alert("اكتب الاسم والسعر الأول");
-products.push({name:n,price:Number(p),cat:c,img:img||"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600",desc:d||""});
-document.getElementById('n').value=""; document.getElementById('p').value=""; document.getElementById('img').value=""; document.getElementById('d').value="";
+products.push({name:n,price:Number(p),cat:c,desc:""});
+document.getElementById('n').value=""; document.getElementById('p').value="";
 save(); alert("اتضاف ✅");
 }
 function del(i){ if(confirm("متأكد تحذف؟")){ products.splice(i,1); save(); } }
