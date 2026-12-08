@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">مكانك برو</title>
+<style>
+:root{--main:#c0392b;--dark:#1a1a1a;--light:#fff8f0}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,sans-serif}
+body{background:var(--light);color:#222}
+header{background:var(--main);color:#fff;padding:18px 15px;position:sticky;top:0;z-index:99;display:flex;justify-content:space-between;align-items:center}
+header b{font-size:22px}
+header a{background:#fff;color:var(--main);padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:700;font-size:14px}
+.hero{background:linear-gradient(180deg,var(--main),#000);color:#fff;text-align:center;padding:55px 15px 40px}
+.hero h1{font-size:38px;margin-bottom:8px}
+.hero p{opacity:.9;margin-bottom:20px}
+.hero button{background:#25D366;color:#fff;border:0;padding:13px 28px;border-radius:25px;font-size:17px;font-weight:700;cursor:pointer}
+.tabs{display:flex;gap:8px;padding:15px;overflow:auto}
+.tabs button{border:1px solid var(--main);background:#fff;color:var(--main);padding:8px 16px;border-radius:20px;white-space:nowrap;cursor:pointer}
+.tabs button.active{background:var(--main);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px 20px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.08)}
+.card img{width:100%;height:130px;object-fit:cover}
+.card div{padding:10px}
+.card h3{font-size:16px}
+.card p{font-size:12px;color:#777;margin:4px 0}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.price{color:var(--main);font-weight:800}
+.add{background:var(--main);color:#fff;border:0;padding:7px 14px;border-radius:20px;cursor:pointer}
+.book{background:#fff;margin:0 15px 20px;padding:18px;border-radius:16px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
+.book h2{margin-bottom:12px;font-size:19px}
+.book input,.book select{width:100%;padding:12px;margin-bottom:10px;border:1px solid #ddd;border-radius:10px;font-size:15px}
+.book button{width:100%;background:var(--main);color:#fff;border:0;padding:13px;border-radius:12px;font-size:16px;font-weight:700}
+.cart{position:fixed;bottom:15px;left:15px;right:15px;background:var(--dark);color:#fff;padding:14px;border-radius:15px;display:flex;justify-content:space-between;align-items:center;z-index:100}
+.cart button{background:#25D366;color:#fff;border:0;padding:9px 18px;border-radius:20px;font-weight:700}
+footer{text-align:center;padding:20px;color:#999;font-size:13px;padding-bottom:90px}
+</style>
+</head>
+<body>
+
+<!-- ===== غير من هنا بس - 10 ثواني ===== -->
+<script>
+const CONFIG = {
+  name: "مكانك", // غير الاسم هنا
+  slogan: "مكانك على النت .. جاهز في دقيقة", // غير الجملة هنا
+  whatsapp: "201098920188", // غير رقم الواتساب هنا - كود الدولة + الرقم من غير صفر
+  mainColor: "#c0392b", // غير اللون هنا - أحمر مطعم / #8B4513 كافيه / #111 حلاق / #0d6efd دكتور
+  type: "مطعم", // مطعم - كافيه - حلاق - متجر - عيادة
+  delivery: 30, // سعر التوصيل
+};
+</script>
+<!-- ===== متلمسش حاجة تحت ===== -->
+
+<header><b id="logo">مكانك</b><a href="#" onclick="openCart()">🛒 السلة <span id="count">0</span></a></header>
+
+<div class="hero">
+<h1 id="heroName">مكانك</h1>
+<p id="heroSlogan">مكانك على النت .. جاهز في دقيقة</p>
+<button onclick="orderWhats()">اطلب على واتساب 🟢</button>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+
+<div class="book">
+<h2>📅 احجز دلوقتي</h2>
+<input id="cname" placeholder="اسمك">
+<input id="cphone" placeholder="رقم موبايلك">
+<input type="date" id="cdate">
+<select id="ctime"><option>12 ظهرا</option><option>3 عصرا</option><option>6 مساء</option><option>9 مساء</option></select>
+<button onclick="book()">تأكيد الحجز على واتساب</button>
+</div>
+
+<div class="cart"><span id="totalText">السلة فاضية</span><button onclick="orderWhats()">اطلب 🟢</button></div>
+<footer id="foot">مكانك - معمول بحب في مصر ❤️</footer>
+
+<script>
+document.documentElement.style.setProperty('--main', CONFIG.mainColor);
+document.getElementById('logo').innerText = CONFIG.name;
+document.getElementById('heroName').innerText = CONFIG.name;
+document.getElementById('heroSlogan').innerText = CONFIG.slogan;
+document.getElementById('pageTitle').innerText = CONFIG.name;
+document.getElementById('foot').innerText = CONFIG.name + " - معمول بحب في مصر ❤️";
+
+// غير المنتجات من هنا - اسم - سعر - قسم - صورة
+const ITEMS = [
+{name:"كشري مصري",price:65,cat:"الأطباق الرئيسية",img:"https://images.unsplash.com/photo-1563379926898-05f4575a45d8?w=600",desc:"كشري أصيل بالدقة"},
+{name:"طاجن لحمة",price:140,cat:"الأطباق الرئيسية",img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=600",desc:"لحمة بلدي بالخضار"},
+{name:"فتة مصري",price:120,cat:"الأطباق الرئيسية",img:"https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600",desc:"فتة بالخل والتوم"},
+{name:"أم علي",price:55,cat:"الحلويات",img:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=600",desc:"أم علي بالمكسرات"},
+{name:"رز بلبن",price:40,cat:"الحلويات",img:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=600",desc:"رز بلبن بالقشطة"},
+{name:"شاي بلدي",price:20,cat:"المشروبات",img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=600",desc:"شاي على الفحم"},
+];
+
+let cats = ["الكل",...new Set(ITEMS.map(i=>i.cat))];
+let active="الكل"; let cart=[];
+let tabsEl=document.getElementById('tabs');
+cats.forEach(c=>{
+ let b=document.createElement('button'); b.innerText=c;
+ if(c===active) b.classList.add('active');
+ b.onclick=()=>{active=c; document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active')); b.classList.add('active'); render();};
+ tabsEl.appendChild(b);
+});
+function render(){
+ let list = active==="الكل" ? ITEMS : ITEMS.filter(i=>i.cat===active);
+ document.getElementById('grid').innerHTML = list.map((it,idx)=>`
+ <div class="card"><img src="${it.img}"><div><h3>${it.name}</h3><p>${it.desc}</p><div class="row"><span class="price">${it.price} ج</span><button class="add" onclick="add(${ITEMS.indexOf(it)})">+ أضف</button></div></div></div>`).join('');
+}
+function add(i){cart.push(ITEMS[i]); update();}
+function update(){
+ let total = cart.reduce((s,x)=>s+x.price,0);
+ document.getElementById('count').innerText=cart.length;
+ document.getElementById('totalText').innerText = cart.length===0 ? "السلة فاضية" : cart.length+" منتج - "+(total+CONFIG.delivery)+" ج شامل التوصيل";
+}
+function openCart(){ if(cart.length===0) alert("السلة فاضية، ضيف حاجة الأول"); else orderWhats(); }
+function orderWhats(){
+ if(cart.length===0){ window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent("أهلا "+CONFIG.name+" عايز أطلب")); return; }
+ let msg="طلب جديد من "+CONFIG.name+"%0A%0A";
+ cart.forEach(i=>msg+= "- "+i.name+" - "+i.price+" ج%0A");
+ let total=cart.reduce((s,x)=>s+x.price,0);
+ msg+="%0Aالتوصيل: "+CONFIG.delivery+" ج%0Aالإجمالي: "+(total+CONFIG.delivery)+" ج";
+ window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+msg);
+}
+function book(){
+ let n=document.getElementById('cname').value, p=document.getElementById('cphone').value, d=document.getElementById('cdate').value, t=document.getElementById('ctime').value;
+ if(!n||!p||!d) return alert("كمل بياناتك الأول");
+ let msg="حجز جديد في "+CONFIG.name+"%0Aالاسم: "+n+"%0Aالموبايل: "+p+"%0Aاليوم: "+d+"%0Aالساعة: "+t;
+ window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(msg));
+}
+render(); update();
+</script>
+</body>
+</html>
