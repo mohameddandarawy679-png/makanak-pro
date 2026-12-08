@@ -3,101 +3,76 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>لوحة تحكم المدير - مكانك</title>
+<title>لوحة تحكم - مكانك</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-body{background:#f0f2f5;margin:0;padding:0}
-.top{background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;padding:30px 20px;text-align:center}
-.top h1{margin:0;font-size:28px}
-.top p{opacity:.9;margin-top:5px}
-.wrap{max-width:800px;margin:-15px auto 30px;padding:0 15px}
-.card{background:#fff;border-radius:20px;padding:22px;margin-bottom:18px;box-shadow:0 8px 25px rgba(0,0,0,.08)}
-.card h3{margin:0 0 15px;font-size:20px}
-label{font-weight:700;font-size:14px;display:block;margin-bottom:6px;color:#333}
-input,select{width:100%;padding:14px;margin-bottom:14px;border:2px solid #eee;border-radius:14px;font-size:16px;outline:none}
-input:focus{border-color:#c0392b}
-.upload{border:2px dashed #c0392b;border-radius:16px;padding:20px;text-align:center;background:#fff8f0;cursor:pointer;margin-bottom:14px}
-.upload span{font-size:30px}
-#preview{width:100%;height:200px;object-fit:cover;border-radius:14px;display:none;margin-bottom:14px}
-.btn-main{width:100%;background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;border:0;padding:16px;border-radius:14px;font-size:18px;font-weight:800;cursor:pointer}
-.item{background:#f9f9f9;padding:14px;border-radius:16px;display:flex;gap:12px;align-items:center;margin-bottom:12px}
-.item img{width:70px;height:70px;object-fit:cover;border-radius:12px;background:#eee}
-.item b{flex:1;font-size:16px}
-.item small{color:#777}
-.del{background:#111;color:#fff;border:0;padding:10px 16px;border-radius:12px;cursor:pointer}
-#login{max-width:420px;margin:80px auto;background:#fff;padding:35px;border-radius:24px;box-shadow:0 15px 40px rgba(0,0,0,.12);text-align:center}
-#login h1{font-size:26px}
-#login input{margin-top:12px}
+body{background:#0A0A0A;margin:0;color:#fff}
+.top{background:#000;border-bottom:1px solid #D4AF6A;padding:28px 20px;text-align:center}
+.top h1{margin:0;font-size:30px;color:#E8C87E}
+.top p{color:#999;margin-top:6px}
+.wrap{max-width:760px;margin:20px auto 30px;padding:0 16px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.stat{background:#111;border:1px solid #D4AF6A;border-radius:16px;padding:16px;text-align:center}
+.stat b{font-size:22px;display:block;color:#E8C87E}
+.stat span{font-size:12px;color:#999}
+.card{background:#111;border:1px solid #D4AF6A;border-radius:18px;padding:22px;margin-bottom:16px}
+.card h3{margin:0 0 16px;font-size:20px;color:#E8C87E}
+label{font-weight:700;font-size:13px;display:block;margin-bottom:6px;color:#E8C87E}
+input,select{width:100%;padding:14px;margin-bottom:14px;border:1px solid #333;border-radius:12px;font-size:16px;outline:none;background:#1A1A1A;color:#fff}
+input:focus{border-color:#E8C87E}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.upload{border:2px dashed #D4AF6A;border-radius:16px;padding:22px;text-align:center;background:#1A1A1A;cursor:pointer;margin-bottom:14px}
+#preview{width:100%;height:190px;object-fit:cover;border-radius:12px;display:none;margin-bottom:14px}
+.btn-main{width:100%;background:#B91C1C;color:#fff;border:1px solid #E8C87E;padding:16px;border-radius:12px;font-size:18px;font-weight:800;cursor:pointer}
+.item{background:#1A1A1A;padding:12px;border-radius:14px;display:flex;gap:12px;align-items:center;margin-bottom:10px;border:1px solid #222}
+.item img{width:64px;height:64px;object-fit:cover;border-radius:12px}
+.item b{flex:1}
+.item small{color:#999}
+.del{background:#000;border:1px solid #333;color:#fff;width:42px;height:42px;border-radius:12px;cursor:pointer;font-size:16px}
+#login{max-width:420px;margin:70px auto;background:#111;border:1px solid #D4AF6A;padding:35px;border-radius:22px;text-align:center}
+#login h1{color:#E8C87E}
 </style>
 </head>
 <body>
 <div id="login">
-<h1>🔒 لوحة تحكم المدير</h1>
-<p style="color:#888">مكانك - دخول المدير فقط</p>
+<div style="font-size:50px">✦</div><h1>مكانك</h1><p style="color:#999">لوحة تحكم المدير</p>
 <input id="email" type="email" placeholder="الجيميل">
 <input id="pass" type="password" placeholder="الباسورد">
 <button class="btn-main" onclick="check()">دخول 🚀</button>
 </div>
-
 <div id="panel" style="display:none">
-<div class="top"><h1>👨‍🍳 لوحة تحكم مكانك</h1><p>ضيف منتجاتك وصورك وخصوماتك من هنا</p></div>
+<div class="top"><h1>✦ مكانك</h1><p>لوحة تحكم المدير - أسود × دهبي</p></div>
 <div class="wrap">
+<div class="stats"><div class="stat"><b id="c1">0</b><span>منتج</span></div><div class="stat"><b id="c2">0</b><span>قسم</span></div><div class="stat"><b id="c3">0</b><span>عليه خصم</span></div></div>
 <div class="card">
-<h3>➕ أضف منتج جديد</h3>
-<label>اسم المنتج</label>
-<input id="n" placeholder="مثال: صينية العتاولة">
-<label>السعر</label>
-<input id="p" type="number" placeholder="مثال: 350">
-<label>الخصم % - اختياري</label>
-<input id="disc" type="number" placeholder="سيبه فاضي لو مفيش خصم - مثال: 20">
-<label>القسم</label>
-<select id="c"><option>مشويات</option><option>أطباق رئيسية</option><option>مشروبات ساقعة</option><option>مشروبات سخنة</option><option>حلويات</option><option>ساندوتشات</option></select>
-<label>صورة المنتج - اختياري - ارفع من موبايلك</label>
-<div class="upload" onclick="document.getElementById('file').click()"><span>📸</span><br><b>دوس هنا واختار صورة من موبايلك</b><br><small>لو مش عايز صورة سيبها فاضية</small></div>
+<h3>➕ منتج جديد</h3>
+<label>اسم المنتج</label><input id="n" placeholder="مثال: مشاوي مشكلة">
+<div class="row2"><div><label>السعر</label><input id="p" type="number" placeholder="180"></div><div><label>الخصم % - اختياري</label><input id="disc" type="number" placeholder="مثال: 20"></div></div>
+<label>القسم</label><select id="c"><option>مشويات</option><option>أطباق رئيسية</option><option>مشروبات ساقعة</option><option>مشروبات سخنة</option><option>حلويات</option><option>ساندوتشات</option></select>
+<label>صورة المنتج</label>
+<div class="upload" onclick="document.getElementById('file').click()">📸<br><b>اختار صورة من موبايلك</b><br><small style="color:#999">اختياري - هنصغرها اوتوماتيك</small></div>
 <input type="file" id="file" accept="image/*" style="display:none" onchange="readImg(this)">
 <img id="preview">
 <button class="btn-main" onclick="addProduct()">إضافة المنتج ✅</button>
 </div>
-<div class="card">
-<h3>📋 المنتجات الحالية (<span id="count">0</span>)</h3>
-<div id="list"></div>
-<button onclick="clearAll()" style="width:100%;background:#eee;border:0;padding:13px;border-radius:12px;margin-top:10px;cursor:pointer">مسح الكل 🗑️</button>
-<br><br>
-<a href="index.html" style="display:block;text-align:center;background:#111;color:#fff;padding:14px;border-radius:14px;text-decoration:none;font-weight:700">← شوف الموقع</a>
+<div class="card"><h3>📋 المنتجات</h3><div id="list"></div>
+<button onclick="clearAll()" style="width:100%;background:#222;border:1px solid #333;color:#fff;padding:13px;border-radius:12px;margin-top:10px;cursor:pointer">مسح الكل 🗑️</button><br><br>
+<a href="index.html" style="display:block;text-align:center;background:#E8C87E;color:#000;padding:14px;border-radius:12px;text-decoration:none;font-weight:800">← شوف المتجر</a>
 </div>
 </div>
 </div>
-
 <script>
 const MY_EMAIL = "islamalhawari666@gmail.com";
 const MY_PASS = "011523";
-let products = JSON.parse(localStorage.getItem('makanak_products') || '[]');
-let tempImg = "";
-function save(){ localStorage.setItem('makanak_products', JSON.stringify(products)); render(); }
-function check(){
-let e=document.getElementById('email').value.trim();
-let p=document.getElementById('pass').value.trim();
-if(e===MY_EMAIL && p===MY_PASS){ document.getElementById('login').style.display='none'; document.getElementById('panel').style.display='block'; render(); } else alert("الجيميل او الباسورد غلط");
-}
-function readImg(input){
-let f=input.files[0]; if(!f) return;
-let r=new FileReader();
-r.onload=function(e){ tempImg=e.target.result; let pr=document.getElementById('preview'); pr.src=tempImg; pr.style.display='block'; };
-r.readAsDataURL(f);
-}
-function render(){
-document.getElementById('count').innerText=products.length;
-document.getElementById('list').innerHTML = products.map((it,i)=>`<div class="item">${it.img?`<img src="${it.img}">`:`<div style="width:70px;height:70px;background:#eee;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px">🍽️</div>`}<b>${it.name}<br><small>${it.price} ج ${it.discount?` - خصم ${it.discount}%`:` - بدون خصم`} - ${it.cat}</small></b><button class="del" onclick="del(${i})">حذف ❌</button></div>`).join('') || "<p style='text-align:center;color:#999'>مفيش منتجات لسه، ضيف أول منتج فوق 👆</p>";
-}
-function addProduct(){
-let n=document.getElementById('n').value, p=document.getElementById('p').value, d=document.getElementById('disc').value, c=document.getElementById('c').value;
-if(!n||!p) return alert("اكتب الاسم والسعر الأول");
-products.push({name:n,price:Number(p),discount:Number(d||0),cat:c,img:tempImg,desc:""});
-document.getElementById('n').value=""; document.getElementById('p').value=""; document.getElementById('disc').value=""; tempImg=""; document.getElementById('preview').style.display='none'; document.getElementById('file').value="";
-save(); alert("اتضاف ✅");
-}
-function del(i){ if(confirm("متأكد تحذف؟")){ products.splice(i,1); save(); } }
-function clearAll(){ if(confirm("تمسح الكل؟")){ products=[]; save(); } }
+let products=[]; try{products=JSON.parse(localStorage.getItem('makanak_products')||'[]')}catch(e){products=[]}
+let tempImg="";
+function save(){ try{localStorage.setItem('makanak_products',JSON.stringify(products)); render();}catch(e){alert("المساحة اتملت، امسح منتج قديم"); products.pop();} }
+function check(){ let e=document.getElementById('email').value.trim(); let p=document.getElementById('pass').value.trim(); if(e===MY_EMAIL && p===MY_PASS){document.getElementById('login').style.display='none'; document.getElementById('panel').style.display='block'; render();} else alert("الجيميل او الباسورد غلط"); }
+function readImg(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ let img=new Image(); img.onload=function(){ let canvas=document.createElement('canvas'); let max=600; let w=img.width,h=img.height; if(w>max){h=h*max/w; w=max;} canvas.width=w; canvas.height=h; canvas.getContext('2d').drawImage(img,0,0,w,h); tempImg=canvas.toDataURL('image/jpeg',0.7); let pr=document.getElementById('preview'); pr.src=tempImg; pr.style.display='block'; }; img.src=e.target.result; }; r.readAsDataURL(f); }
+function render(){ document.getElementById('c1').innerText=products.length; document.getElementById('c2').innerText=new Set(products.map(x=>x.cat)).size; document.getElementById('c3').innerText=products.filter(x=>x.discount>0).length; document.getElementById('list').innerHTML=products.map((it,i)=>`<div class="item">${it.img?`<img src="${it.img}">`:`<div style="width:64px;height:64px;background:#222;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:26px">🍽️</div>`}<b>${it.name}<br><small>${it.price} ج ${it.discount?`• خصم ${it.discount}%`:`• بدون خصم`} • ${it.cat}</small></b><button class="del" onclick="del(${i})">🗑️</button></div>`).join('') || "<p style='text-align:center;color:#999'>مفيش منتجات لسه</p>"; }
+function addProduct(){ let n=document.getElementById('n').value, p=document.getElementById('p').value, d=document.getElementById('disc').value, c=document.getElementById('c').value; if(!n||!p) return alert("اكتب الاسم والسعر الأول"); products.push({name:n,price:Number(p),discount:Number(d||0),cat:c,img:tempImg,desc:""}); document.getElementById('n').value=""; document.getElementById('p').value=""; document.getElementById('disc').value=""; tempImg=""; document.getElementById('preview').style.display='none'; document.getElementById('file').value=""; save(); alert("اتضاف ✅"); }
+function del(i){ if(confirm("متأكد تحذف؟")){ products.splice(i,1); try{localStorage.setItem('makanak_products',JSON.stringify(products));}catch(e){} render(); } }
+function clearAll(){ if(confirm("تمسح الكل؟")){ products=[]; localStorage.removeItem('makanak_products'); render(); } }
 </script>
 </body>
 </html>
