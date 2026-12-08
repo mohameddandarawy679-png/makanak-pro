@@ -17,7 +17,9 @@ header a{background:#fff;color:#c0392b;padding:8px 14px;border-radius:20px;text-
 .tabs button{border:1px solid #c0392b;background:#fff;color:#c0392b;padding:8px 16px;border-radius:20px;white-space:nowrap;cursor:pointer}
 .tabs button.active{background:#c0392b;color:#fff}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px 20px}
-.card{background:#fff;border-radius:16px;padding:15px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,.08)}
+.card img{width:100%;height:140px;object-fit:cover}
+.card .info{padding:12px}
 .card h3{font-size:16px}
 .badge{background:#25D366;color:#fff;font-size:11px;padding:3px 8px;border-radius:10px;display:inline-block;margin-top:5px}
 .old{text-decoration:line-through;color:#999;font-size:13px;margin-left:5px}
@@ -57,8 +59,9 @@ if(ITEMS.length===0){ document.getElementById('grid').innerHTML="<div class='emp
 let list = active==="الكل" ? ITEMS : ITEMS.filter(i=>i.cat===active);
 document.getElementById('grid').innerHTML=list.map(it=>{
 let fp=finalPrice(it);
+let img = it.img ? `<img src="${it.img}">` : ``;
 let disc=(it.discount||0)>0 ? `<span class="badge">خصم ${it.discount}% 🔥</span><br><span class="old">${it.price} ج</span>` : ``;
-return `<div class="card"><h3>${it.name}</h3>${disc}<div class="row"><span class="price">${fp} ج</span><button class="add" onclick="add(${ITEMS.indexOf(it)})">+ أضف</button></div></div>`;
+return `<div class="card">${img}<div class="info"><h3>${it.name}</h3>${disc}<div class="row"><span class="price">${fp} ج</span><button class="add" onclick="add(${ITEMS.indexOf(it)})">+ أضف</button></div></div></div>`;
 }).join('');
 }
 function add(i){cart.push(ITEMS[i]); update();}
@@ -71,7 +74,7 @@ function openCart(){if(cart.length===0) alert("السلة فاضية"); else ord
 function orderWhats(){
 if(cart.length===0){window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent("أهلا مكانك عايز أطلب")); return;}
 let msg="طلب جديد من مكانك%0A%0A";
-cart.forEach(i=>{ let fp=finalPrice(i); msg+="- "+i.name+" - "+fp+" ج"; if(i.discount>0) msg+=" (خصم "+i.discount+"% - كان "+i.price+" ج)"; msg+="%0A"; });
+cart.forEach(i=>{ let fp=finalPrice(i); msg+="- "+i.name+" - "+fp+" ج"; if(i.discount>0) msg+=" (خصم "+i.discount+"%)"; msg+="%0A"; });
 let total=cart.reduce((s,x)=>s+finalPrice(x),0);
 msg+="%0Aالتوصيل: "+DELIVERY+" ج%0Aالإجمالي: "+(total+DELIVERY)+" ج";
 window.open("https://wa.me/"+WHATSAPP+"?text="+msg);
